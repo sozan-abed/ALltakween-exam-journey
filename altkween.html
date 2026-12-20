@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>على موعد مع النجاح | مدارس التكوين الخاصة</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tajawal & Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        tajawal: ['Tajawal', 'Cairo', 'sans-serif'],
+                        cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#2E236C',
+                            purple: '#4E3B8D',
+                            teal: '#16B8A8',
+                            tealDark: '#0E9487',
+                            amber: '#F59E0B',
+                            amberDark: '#D97706',
+                            cream: '#F4F6FB'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            background-color: #F4F6FB;
+            color: #1F2937;
+        }
+        /* تأثيرات خلفية الواجهة الرئيسية */
+        .hero-bg {
+            background: linear-gradient(135deg, #0E9487 0%, #16B8A8 52%, #D97706 100%);
+            background-image: 
+                radial-gradient(circle at 18% 24%, rgba(255, 255, 255, 0.18) 0%, transparent 42%),
+                radial-gradient(circle at 84% 76%, rgba(245, 158, 11, 0.34) 0%, transparent 46%),
+                linear-gradient(135deg, #0E9487 0%, #16B8A8 55%, #D97706 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .ladder-rail {
+            stroke-dasharray: none;
+            filter: drop-shadow(0 3px 8px rgba(15, 23, 42, 0.22));
+        }
+        .ladder-rung {
+            stroke-linecap: round;
+            animation: rungPulse 3s ease-in-out infinite;
+        }
+        @keyframes rungPulse {
+            0%, 100% { opacity: 0.78; }
+            50% { opacity: 1; }
+        }
+        /* حركة مسار الصاروخ */
+        .rocket-ship {
+            transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+            filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.35));
+        }
+        .rocket-flame {
+            transform-origin: center;
+            animation: flameFlicker 0.25s ease-in-out infinite alternate;
+        }
+        @keyframes flameFlicker {
+            from { transform: scale(0.9); opacity: 0.85; }
+            to { transform: scale(1.18); opacity: 1; }
+        }
+        /* تأثير توهج النجوم والكواكب */
+        .space-star {
+            animation: starTwinkle 2.8s ease-in-out infinite alternate;
+        }
+        @keyframes starTwinkle {
+            from { opacity: 0.3; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1.15); }
+        }
+        .planet-node {
+            transition: transform 0.3s ease, filter 0.3s ease;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+        .planet-node:hover {
+            transform: scale(1.12);
+            filter: drop-shadow(0 0 14px rgba(254, 240, 138, 0.85));
+        }
+        .planet-active {
+            filter: drop-shadow(0 0 16px rgba(254, 240, 138, 0.95));
+        }
+        /* تأثيرات دوائر التنفس */
+        .breath-circle {
+            transition: transform 4s cubic-bezier(0.4, 0, 0.2, 1), background-color 1s ease;
+        }
+        .breath-inhale {
+            transform: scale(1.45);
+            background-color: #16B8A8 !important;
+        }
+        .breath-hold {
+            transform: scale(1.45);
+            background-color: #F59E0B !important;
+        }
+        .breath-exhale {
+            transform: scale(1);
+            background-color: #4E3B8D !important;
+        }
+        /* مؤشر السحب على المخطط */
+        .map-viewport {
+            cursor: grab;
+            touch-action: none;
+            user-select: none;
+        }
+        .map-viewport:active {
+            cursor: grabbing;
+        }
+        /* تمييز اللجان */
+        .room-highlight-10 rect {
+            fill: #CCFBF1 !important;
+            stroke: #0D9488 !important;
+            stroke-width: 2.5px !important;
+        }
+        .room-highlight-11 rect {
+            fill: #FEF3C7 !important;
+            stroke: #D97706 !important;
+            stroke-width: 2.5px !important;
+        }
+        /* بطاقة لجنة المخطط المعماري */
+        .floor-room-card {
+            transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.2s ease, border-color 0.18s ease;
+        }
+        .floor-room-card:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 10px 20px -6px rgba(26, 48, 73, 0.25);
+        }
+        .floor-room-card.dimmed {
+            opacity: 0.22;
+            filter: grayscale(0.4);
+        }
+        .floor-room-card.matched {
+            ring: 3px solid #0D9488;
+            box-shadow: 0 0 0 3px rgba(22, 184, 168, 0.45);
+            transform: scale(1.04);
+        }
+        /* تأثير الـ Confetti */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        /* بطاقة تفاعلية */
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px -5px rgba(46, 35, 108, 0.1);
+        }
+        /* شريط تمرير مخصص */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F1F5F9; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+        /* وضع شاشة اللابتوب / العرض الكامل */
+        body {
+            background: linear-gradient(180deg, #EEF2FA 0%, #F5F7FC 60%, #ECEFF8 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        .phone-app-shell {
+            width: 100%;
+            max-width: 100%;
+            min-height: 100vh;
+            margin: 0;
+            background: transparent;
+            position: relative;
+            box-shadow: none;
+            padding-bottom: 0;
+        }
+        .phone-bottom-nav {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+    <!-- قماش الاحتفال -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- حاوية تطبيق الهاتف -->
+    <div class="phone-app-shell">
+
+    <!-- 1. الشريط العلوي الثابت (Header & Stepper) -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+            <!-- شعار مدارس التكوين الخاصة (SVG) -->
+            <a href="#hero" class="flex items-center gap-3 group">
+                <svg class="w-11 h-11 shrink-0 transition-transform group-hover:scale-105" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- قبعة التخرج -->
+                    <path d="M60 12L36 22L60 32L84 22L60 12Z" fill="#4E3B8D"/>
+                    <path d="M40 24V38" stroke="#4E3B8D" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="40" cy="40" r="2.5" fill="#16B8A8"/>
+                    <!-- الرأس الفيروزي -->
+                    <path d="M45 31C45 39.2843 51.7157 46 60 46C68.2843 46 75 39.2843 75 31L60 37L45 31Z" fill="#16B8A8"/>
+                    <!-- الساق / الجذع الفيروزي السفلي -->
+                    <path d="M55 72H76L73 108H57L55 72Z" fill="#16B8A8"/>
+                    <!-- الذراع / الشكل المائل البرتقالي الذهبي -->
+                    <path d="M52 54L104 42V72L52 75V54Z" fill="#F59E0B"/>
+                    <!-- الذراع / الشكل المائل البنفسجي -->
+                    <path d="M18 68L72 56V86L18 96V68Z" fill="#4E3B8D"/>
+                </svg>
+                <div class="leading-tight">
+                    <h1 class="font-cairo font-extrabold text-sm sm:text-base text-brand-dark">مدارس التكوين الخاصة</h1>
+                    <p class="text-[11px] sm:text-xs font-bold text-brand-amber">نحو القمة.. رحلتك تبدأ هنا!</p>
+                </div>
+            </a>
+
+            <!-- زر الجدول السريع -->
+            <a href="#schedule-section" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-teal-50 text-teal-800 border border-teal-200 hover:bg-brand-teal hover:text-white transition-all text-xs sm:text-sm font-bold shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                <span>الجدول</span>
+            </a>
+        </div>
+
+        <!-- شريط التقدم الأفقي (Stepper) -->
+        <div class="max-w-4xl mx-auto px-4 pt-1 pb-2.5">
+            <!-- شريط النسبة -->
+            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mb-2.5">
+                <div id="stepper-progress-bar" class="h-full bg-gradient-to-l from-brand-teal via-brand-amber to-brand-purple transition-all duration-500 rounded-full" style="width: 0%;"></div>
+            </div>
+            <!-- المحطات الـ 5 -->
+            <div class="grid grid-cols-5 gap-1 text-center">
+                <button onclick="scrollToStation('station-1')" id="step-btn-1" class="step-btn group flex flex-col items-center gap-1 focus:outline-none">
+                    <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold bg-slate-100 text-slate-500 border-2 border-slate-200 transition-all group-hover:border-brand-teal">١</span>
+                    <span class="text-[10px] sm:text-xs font-bold text-slate-500 transition-colors">خريطة القاعات</span>
+                </button>
+                <button onclick="scrollToStation('station-2')" id="step-btn-2" class="step-btn group flex flex-col items-center gap-1 focus:outline-none">
+                    <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold bg-slate-100 text-slate-500 border-2 border-slate-200 transition-all group-hover:border-brand-amber">٢</span>
+                    <span class="text-[10px] sm:text-xs font-bold text-slate-500 transition-colors">ميثاق التميز</span>
+                </button>
+                <button onclick="scrollToStation('station-3')" id="step-btn-3" class="step-btn group flex flex-col items-center gap-1 focus:outline-none">
+                    <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold bg-slate-100 text-slate-500 border-2 border-slate-200 transition-all group-hover:border-brand-purple">٣</span>
+                    <span class="text-[10px] sm:text-xs font-bold text-slate-500 transition-colors">شحنة هدوء</span>
+                </button>
+                <button onclick="scrollToStation('station-4')" id="step-btn-4" class="step-btn group flex flex-col items-center gap-1 focus:outline-none">
+                    <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold bg-slate-100 text-slate-500 border-2 border-slate-200 transition-all group-hover:border-brand-teal">٤</span>
+                    <span class="text-[10px] sm:text-xs font-bold text-slate-500 transition-colors">وقود النجاح</span>
+                </button>
+                <button onclick="scrollToStation('station-5')" id="step-btn-5" class="step-btn group flex flex-col items-center gap-1 focus:outline-none">
+                    <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold bg-slate-100 text-slate-500 border-2 border-slate-200 transition-all group-hover:border-brand-amber">⭐</span>
+                    <span class="text-[10px] sm:text-xs font-bold text-slate-500 transition-colors">لحظة الفخر</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. الواجهة الرئيسية (Hero Section) -->
+    <section id="hero" class="hero-bg text-white py-12 sm:py-16 px-4">
+        <!-- خطوط هندسية خلفية -->
+        <svg class="absolute inset-0 w-full h-full opacity-15 pointer-events-none" viewBox="0 0 1200 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M-50 300 L250 300 L400 150 L600 150" stroke="white" stroke-width="6"/>
+            <path d="M1250 250 L950 250 L800 400 L500 400" stroke="white" stroke-width="6"/>
+        </svg>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <!-- المسار التفاعلي للصاروخ المتنقل بين الكواكب (الخطوات) -->
+            <div class="max-w-3xl mx-auto my-6">
+                <svg id="rocket-track-svg" viewBox="0 0 700 205" class="w-full h-auto overflow-visible" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <!-- تدرجات الكواكب -->
+                        <radialGradient id="planetTeal" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#5EEAD4"/>
+                            <stop offset="55%" stop-color="#0D9488"/>
+                            <stop offset="100%" stop-color="#115E59"/>
+                        </radialGradient>
+                        <radialGradient id="planetAmber" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#FDE047"/>
+                            <stop offset="55%" stop-color="#F59E0B"/>
+                            <stop offset="100%" stop-color="#B45309"/>
+                        </radialGradient>
+                        <radialGradient id="planetPurple" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#C4B5FD"/>
+                            <stop offset="55%" stop-color="#6D28D9"/>
+                            <stop offset="100%" stop-color="#2E1065"/>
+                        </radialGradient>
+                        <radialGradient id="planetGold" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#FEF08A"/>
+                            <stop offset="50%" stop-color="#FBBF24"/>
+                            <stop offset="100%" stop-color="#D97706"/>
+                        </radialGradient>
+                    </defs>
+
+                    <!-- نجوم متلألئة في الخلفية -->
+                    <g fill="#FEF9C3">
+                        <circle class="space-star" cx="55" cy="40" r="2.2" style="animation-delay:0s"/>
+                        <circle class="space-star" cx="145" cy="24" r="1.8" style="animation-delay:0.6s"/>
+                        <circle class="space-star" cx="275" cy="18" r="2.4" style="animation-delay:1.1s"/>
+                        <circle class="space-star" cx="410" cy="30" r="2" style="animation-delay:0.4s"/>
+                        <circle class="space-star" cx="535" cy="22" r="2.3" style="animation-delay:1.5s"/>
+                        <circle class="space-star" cx="655" cy="48" r="2" style="animation-delay:0.8s"/>
+                        <circle class="space-star" cx="645" cy="165" r="1.8" style="animation-delay:1.2s"/>
+                        <circle class="space-star" cx="360" cy="175" r="1.8" style="animation-delay:0.9s"/>
+                        <circle class="space-star" cx="120" cy="160" r="2" style="animation-delay:0.3s"/>
+                    </g>
+
+                    <!-- مسار انطلاق الصاروخ المتموج بين الكواكب -->
+                    <path d="M 605 142 C 540 142, 515 110, 470 110 C 425 110, 390 132, 340 110 C 290 88, 250 66, 205 68 C 160 70, 120 52, 82 48"
+                          fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="6" stroke-dasharray="9 11" stroke-linecap="round"/>
+                    <path d="M 605 142 C 540 142, 515 110, 470 110 C 425 110, 390 132, 340 110 C 290 88, 250 66, 205 68 C 160 70, 120 52, 82 48"
+                          fill="none" stroke="#FEF08A" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+
+                    <!-- كوكب 1: خريطة القاعات -->
+                    <g id="planet-1" class="planet-node cursor-pointer" onclick="moveRocketToStep(1, 'station-1')">
+                        <ellipse cx="605" cy="142" rx="34" ry="9" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2.5" transform="rotate(-14 605 142)"/>
+                        <circle cx="605" cy="142" r="23" fill="url(#planetTeal)" stroke="#fff" stroke-width="2.5"/>
+                        <text x="605" y="148" text-anchor="middle" fill="#fff" font-size="17" font-weight="900" font-family="Cairo">١</text>
+                        <rect x="547" y="170" width="116" height="26" rx="13" fill="rgba(15,23,42,0.62)" stroke="rgba(255,255,255,0.65)" stroke-width="1"/>
+                        <text x="605" y="187" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="Tajawal">خريطة القاعات</text>
+                    </g>
+
+                    <!-- كوكب 2: ميثاق التميز -->
+                    <g id="planet-2" class="planet-node cursor-pointer" onclick="moveRocketToStep(2, 'station-2')">
+                        <circle cx="470" cy="110" r="23" fill="url(#planetAmber)" stroke="#fff" stroke-width="2.5"/>
+                        <text x="470" y="116" text-anchor="middle" fill="#fff" font-size="17" font-weight="900" font-family="Cairo">٢</text>
+                        <rect x="415" y="139" width="110" height="26" rx="13" fill="rgba(15,23,42,0.62)" stroke="rgba(255,255,255,0.65)" stroke-width="1"/>
+                        <text x="470" y="156" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="Tajawal">ميثاق التميز</text>
+                    </g>
+
+                    <!-- كوكب 3: شحنة هدوء -->
+                    <g id="planet-3" class="planet-node cursor-pointer" onclick="moveRocketToStep(3, 'station-3')">
+                        <ellipse cx="340" cy="110" rx="33" ry="8.5" fill="none" stroke="rgba(254,240,138,0.85)" stroke-width="2.5" transform="rotate(12 340 110)"/>
+                        <circle cx="340" cy="110" r="23" fill="url(#planetPurple)" stroke="#fff" stroke-width="2.5"/>
+                        <text x="340" y="116" text-anchor="middle" fill="#fff" font-size="17" font-weight="900" font-family="Cairo">٣</text>
+                        <rect x="290" y="139" width="100" height="26" rx="13" fill="rgba(15,23,42,0.62)" stroke="rgba(255,255,255,0.65)" stroke-width="1"/>
+                        <text x="340" y="156" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="Tajawal">شحنة هدوء</text>
+                    </g>
+
+                    <!-- كوكب 4: وقود النجاح -->
+                    <g id="planet-4" class="planet-node cursor-pointer" onclick="moveRocketToStep(4, 'station-4')">
+                        <circle cx="205" cy="68" r="23" fill="url(#planetTeal)" stroke="#fff" stroke-width="2.5"/>
+                        <text x="205" y="74" text-anchor="middle" fill="#fff" font-size="17" font-weight="900" font-family="Cairo">٤</text>
+                        <rect x="152" y="97" width="106" height="26" rx="13" fill="rgba(15,23,42,0.62)" stroke="rgba(255,255,255,0.65)" stroke-width="1"/>
+                        <text x="205" y="114" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="Tajawal">وقود النجاح</text>
+                    </g>
+
+                    <!-- كوكب 5: لحظة الفخر (النجمة الذهبية) -->
+                    <g id="planet-5" class="planet-node cursor-pointer" onclick="moveRocketToStep(5, 'station-5')">
+                        <circle cx="82" cy="48" r="30" fill="url(#planetGold)" opacity="0.28"/>
+                        <ellipse cx="82" cy="48" rx="36" ry="10" fill="none" stroke="#FEF08A" stroke-width="2.5" transform="rotate(-18 82 48)"/>
+                        <path d="M82 22 L88.8 39.2 L107 40.6 L93 52.6 L97.4 70.6 L82 60.8 L66.6 70.6 L71 52.6 L57 40.6 L75.2 39.2 Z" fill="#FBBF24" stroke="#fff" stroke-width="2.5"/>
+                        <rect x="30" y="78" width="104" height="26" rx="13" fill="rgba(15,23,42,0.72)" stroke="#FDE047" stroke-width="1.5"/>
+                        <text x="82" y="95" text-anchor="middle" fill="#FEF08A" font-size="12" font-weight="800" font-family="Tajawal">لحظة الفخر</text>
+                    </g>
+
+                    <!-- الصاروخ المتحرك -->
+                    <g id="hero-rocket" class="rocket-ship" style="transform: translate(605px, 98px) rotate(-14deg);">
+                        <!-- لهب الصاروخ -->
+                        <path class="rocket-flame" d="M 14 2 C 28 7, 28 11, 14 16 C 18 11, 18 7, 14 2 Z" fill="#FDE047"/>
+                        <path class="rocket-flame" d="M 14 5 C 22 8, 22 10, 14 13 Z" fill="#F97316"/>
+                        <!-- جسم الصاروخ (متجه لليسار) -->
+                        <path d="M -22 9 C -12 -1, 4 -1, 14 3 L 14 15 C 4 19, -12 19, -22 9 Z" fill="#FFFFFF" stroke="#2E236C" stroke-width="2"/>
+                        <!-- مقدمة الصاروخ -->
+                        <path d="M -22 9 C -18 5, -14 3, -9 2 L -9 16 C -14 15, -18 13, -22 9 Z" fill="#F59E0B"/>
+                        <!-- نافذة الصاروخ -->
+                        <circle cx="-1" cy="9" r="4" fill="#16B8A8" stroke="#2E236C" stroke-width="1.5"/>
+                        <!-- أجنحة الصاروخ -->
+                        <path d="M 8 2 L 16 -4 L 14 4 Z" fill="#4E3B8D"/>
+                        <path d="M 8 16 L 16 22 L 14 14 Z" fill="#4E3B8D"/>
+                    </g>
+                </svg>
+                <div id="rocket-status-badge" class="inline-flex items-center gap-2 mt-2 px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 text-xs sm:text-sm font-bold text-white shadow-sm">
+                    <span>🚀</span>
+                    <span>الصاروخ الآن عند كوكب: <strong id="rocket-current-label" class="text-amber-200">خريطة القاعات</strong></span>
+                </div>
+            </div>
+
+            <!-- البطاقة الترحيبية البيضاء -->
+            <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-8 max-w-2xl mx-auto shadow-2xl border border-slate-100 mt-4">
+                <h3 class="font-cairo font-extrabold text-xl sm:text-2xl text-brand-dark mb-3">
+                    أهلاً بك يا بطل التكوين!
+                </h3>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
+                    هنا تجد كل ما تحتاجه لتستعد بثقة وهدوء، وتصل إلى قاعتك وأهدافك بكل يسر. افتح المحطات تباعاً واصنع لحظة نجاحك.
+                </p>
+            </div>
+
+            <!-- أزرار الإجراء -->
+            <div class="flex flex-wrap items-center justify-center gap-4 mt-7">
+                <button onclick="scrollToStation('station-1')" class="px-8 py-3.5 rounded-full bg-brand-amber hover:bg-brand-amberDark text-white font-cairo font-bold text-base sm:text-lg shadow-lg shadow-amber-500/30 transition-all hover:scale-105 active:scale-95">
+                    ابدأ الرحلة ←
+                </button>
+                <a href="#schedule-section" class="px-8 py-3.5 rounded-full bg-white text-brand-dark border-2 border-white hover:bg-slate-100 font-cairo font-bold text-base sm:text-lg shadow-lg transition-all hover:scale-105 active:scale-95">
+                    جدول امتحاناتي
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- المحتوى الرئيسي للمحطات -->
+    <main class="max-w-4xl mx-auto px-4 py-12 space-y-16">
+
+        <!-- 3. المحطة الأولى: دليلك إلى مواقع اللجان -->
+        <section id="station-1" class="scroll-mt-36">
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-brand-teal text-white font-cairo font-black text-2xl flex items-center justify-center shadow-md shadow-teal-500/30 shrink-0">١</div>
+                <div>
+                    <span class="text-xs font-bold text-slate-400">المحطة الأولى</span>
+                    <h2 class="font-cairo font-extrabold text-2xl sm:text-3xl text-brand-dark">وجهتك الواضحة.. أين قاعتك؟ 🗺️</h2>
+                </div>
+            </div>
+
+            <!-- حاوية المخطط التفاعلي -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-lg p-3 sm:p-5 relative overflow-hidden">
+                <!-- أزرار التحكم (تكبير، تصغير، إعادة تعيين) -->
+                <div class="absolute top-4 left-4 z-20 flex flex-col gap-2">
+                    <button onclick="zoomMap(0.25)" title="تكبير" class="w-10 h-10 rounded-full bg-brand-dark text-white hover:bg-brand-purple font-bold text-xl flex items-center justify-center shadow-md transition active:scale-90">+</button>
+                    <button onclick="zoomMap(-0.25)" title="تصغير" class="w-10 h-10 rounded-full bg-brand-dark text-white hover:bg-brand-purple font-bold text-xl flex items-center justify-center shadow-md transition active:scale-90">−</button>
+                    <button onclick="resetMap()" title="إعادة تعيين" class="w-10 h-10 rounded-full bg-brand-dark text-white hover:bg-brand-purple font-bold text-base flex items-center justify-center shadow-md transition active:scale-90">↺</button>
+                </div>
+
+                <!-- منطقة العرض القابلة للسحب -->
+                <div id="map-viewport" class="map-viewport w-full overflow-hidden rounded-2xl bg-gradient-to-br from-[#F7F9FC] to-[#EDF2F9] border border-slate-200 relative" style="height: 560px;">
+                    <div id="map-canvas" class="w-full h-full flex items-center justify-center origin-center transition-transform duration-150 p-3">
+                        <!-- مخطط اللجان المعماري التفاعلي للفصل الدراسي الأول 2026/2027 -->
+                        <div id="committees-chart" class="w-full max-w-4xl bg-white/95 rounded-3xl border border-slate-200 shadow-md p-4 sm:p-6 space-y-4" dir="rtl">
+                            <!-- ترويسة المخطط -->
+                            <div class="rounded-2xl bg-gradient-to-l from-[#1A3049] via-brand-dark to-brand-purple text-white text-center py-3.5 px-5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-2">
+                                <div class="text-right">
+                                    <div class="font-cairo font-bold text-xs tracking-widest uppercase text-amber-300">ALTAKWEEN PRIVATE SCHOOLS</div>
+                                    <h3 class="font-cairo font-black text-lg sm:text-xl">مخطط اللجان للفصل الدراسي الأول 2026/2027</h3>
+                                </div>
+                                <div class="px-3.5 py-1.5 rounded-xl bg-white/15 border border-white/20 text-xs font-bold">
+                                    دليل القاعات واللجان
+                                </div>
+                            </div>
+
+                            <!-- شريط البحث السريع -->
+                            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                                <div class="relative flex-1">
+                                    <input id="room-search-input" type="text" oninput="handleRoomSearch(this.value)" placeholder="ابحث برقم الشعبة أو اسم اللجنة (مثال: 10A، 1c، تصحيح، كالمن)..." class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-brand-teal text-sm font-medium text-slate-800">
+                                    <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+                                </div>
+                                <button onclick="clearRoomSearch()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition">مسح البحث</button>
+                            </div>
+
+                            <!-- التخطيط المعماري للمبنى -->
+                            <div class="relative rounded-2xl border-2 border-slate-300 bg-[#F3F6FB] p-3 sm:p-5">
+                                <!-- الجدار العلوي (من اليسار إلى اليمين) -->
+                                <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mb-3" data-wall="top">
+                                    <button type="button" onclick="openRoomModal('monitoring')" data-room-id="monitoring" data-category="rooms" data-search="لجنة النظام والمراقبة" class="floor-room-card rounded-xl bg-gradient-to-b from-amber-100 to-amber-200/80 border-2 border-amber-400 p-3 text-center">
+                                        <div class="text-xs font-extrabold text-brand-dark">لجنة النظام والمراقبة</div>
+                                        <div class="text-[11px] text-amber-800 font-bold mt-1">إشراف ومتابعة</div>
+                                    </button>
+                                    <button type="button" onclick="openRoomModal('7A')" data-room-id="7A" data-category="classrooms" data-search="7A السابع" class="floor-room-card rounded-xl bg-gradient-to-b from-amber-50 to-amber-100/90 border-2 border-amber-300 p-3 text-center">
+                                        <div class="font-cairo font-black text-lg text-brand-dark" dir="ltr">7A</div>
+                                    </button>
+                                    <button type="button" onclick="openRoomModal('5B')" data-room-id="5B" data-category="classrooms" data-search="5B الخامس" class="floor-room-card rounded-xl bg-gradient-to-b from-amber-50 to-amber-100/90 border-2 border-amber-300 p-3 text-center">
+                                        <div class="font-cairo font-black text-lg text-brand-dark" dir="ltr">5B</div>
+                                    </button>
+                                    <button type="button" onclick="openRoomModal('8A')" data-room-id="8A" data-category="classrooms" data-search="8A الثامن" class="floor-room-card rounded-xl bg-gradient-to-b from-amber-50 to-amber-100/90 border-2 border-amber-300 p-3 text-center">
+                                        <div class="font-cairo font-black text-lg text-brand-dark" dir="ltr">8A</div>
+                                    </button>
+                                </div>
+
+                                <!-- الصف الأوسط: الجدار الأيسر + الوسط (1c) + الجدار الأيمن -->
+                                <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center my-2">
+                                    <!-- الجدار الأيسر (من الأسفل إلى الأعلى في العرض المنطقي) -->
+                                    <div class="lg:col-span-3 flex flex-col-reverse gap-2.5" data-wall="left">
+                                        <button type="button" onclick="openRoomModal('6B')" data-room-id="6B" data-category="classrooms" data-search="6B السادس" class="floor-room-card rounded-xl bg-gradient-to-b from-amber-50 to-amber-100/90 border-2 border-amber-300 p-3 text-center">
+                                            <div class="font-cairo font-black text-lg text-brand-dark" dir="ltr">6B</div>
+                                        </button>
+                                        <button type="button" onclick="openRoomModal('6A')" data-room-id="6A" data-category="classrooms" data-search="6A السادس" class="floor-room-card rounded-xl bg-gradient-to-b from-amber-50 to-amber-100/90 border-2 border-amber-300 p-3 text-center">
+                                            <div class="font-cairo font-black text-lg text-brand-dark" dir="ltr">6A</div>
+                                        </button>
+                                        <button type="button" onclick="openRoomModal('7B')" data-room-id="7B" data-category="classrooms" data-search="7B السابع" class="floor-room-card rounded-xl bg-gradient-to-b from-amber-50 to-amber-100/90 border-2 border-amber-300 p-3 text-center">
+                                            <div class="font-cairo font-black text-lg text-brand-dark" dir="ltr">7B</div>
+                                        </button>
+                                    </div>
+
+                                    <!-- الوسط: 1c لجنة خاصة -->
+                                    <div class="lg:col-span-6 flex items-center justify-center py-4">
+                                        <button type="button" onclick="openRoomModal('1c')" data-room-id="1c" data-category="special" data-search="1c لجنة خاصة" class="floor-room-card w-full max-w-xs rounded-2xl bg-gradient-to-br from-amber-100 via-amber-200/80 to-orange-100 border-2 border-amber-500 p-5 text-center shadow-md">
+                                            <div class="text-2xl mb-1">👥</div>
+                                            <div class="font-cairo font-black text-2xl text-brand-dark" dir="ltr">1c</div>
+                                            <div class="text-sm font-extrabold text-amber-900 mt-0.5">لجنة خاصة</div>
+                                        </button>
+                                    </div>
+
+                                    <!-- الجدار الأيمن (من الأعلى إلى الأسفل) -->
+                                    <div class="lg:col-span-3 flex flex-col gap-2.5" data-wall="right">
+                                        <button type="button" onclick="openRoomModal('10A')" data-room-id="10A" data-category="classrooms" data-search="10A العاشر" class="floor-room-card rounded-xl bg-gradient-to-b from-amber-50 to-amber-100/90 border-2 border-amber-300 p-3 text-center">
+                                            <div class="font-cairo font-black text-lg text-brand-dark" dir="ltr">10A</div>
+                                        </button>
+                                        <button type="button" onclick="openRoomModal('9A')" data-room-id="9A" data-category="classrooms" data-search="9A التاسع" class="floor-room-card rounded-xl bg-gradient-to-b from-amber-50 to-amber-100/90 border-2 border-amber-300 p-3 text-center">
+                                            <div class="font-cairo font-black text-lg text-brand-dark" dir="ltr">9A</div>
+                                        </button>
+                                        <button type="button" onclick="openRoomModal('11A')" data-room-id="11A" data-category="classrooms" data-search="11A الحادي عشر" class="floor-room-card rounded-xl bg-gradient-to-b from-amber-50 to-amber-100/90 border-2 border-amber-300 p-3 text-center">
+                                            <div class="font-cairo font-black text-lg text-brand-dark" dir="ltr">11A</div>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- الجدار السفلي (من اليمين إلى اليسار) -->
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 mt-3" data-wall="bottom">
+                                    <button type="button" onclick="openRoomModal('grading-1')" data-room-id="grading-1" data-category="rooms" data-search="قاعة تصحيح" class="floor-room-card rounded-xl bg-amber-50 border-2 border-amber-300 p-3 text-center">
+                                        <div class="text-sm font-extrabold text-brand-dark">قاعة تصحيح</div>
+                                        <div class="text-[11px] text-slate-500 font-bold mt-0.5">قاعة ١</div>
+                                    </button>
+                                    <button type="button" onclick="openRoomModal('grading-2')" data-room-id="grading-2" data-category="rooms" data-search="قاعة تصحيح" class="floor-room-card rounded-xl bg-amber-50 border-2 border-amber-300 p-3 text-center">
+                                        <div class="text-sm font-extrabold text-brand-dark">قاعة تصحيح</div>
+                                        <div class="text-[11px] text-slate-500 font-bold mt-0.5">قاعة ٢</div>
+                                    </button>
+                                    <button type="button" onclick="openRoomModal('english-skills')" data-room-id="english-skills" data-category="rooms" data-search="مهارات إنجليزي 11/12 فنون تشكيلية" class="floor-room-card rounded-xl bg-amber-50 border-2 border-amber-300 p-3 text-center">
+                                        <div class="text-sm font-extrabold text-brand-dark">مهارات إنجليزي</div>
+                                        <div class="text-[11px] text-brand-tealDark font-bold mt-1">11/12 فنون تشكيلية</div>
+                                    </button>
+                                    <button type="button" onclick="openRoomModal('kalman')" data-room-id="kalman" data-category="special" data-search="قاعة طلبة كالمن لجنة خاصة 11/12 رياضة مدرسية" class="floor-room-card rounded-xl bg-amber-100/80 border-2 border-amber-400 p-3 text-center">
+                                        <div class="text-xs font-extrabold text-brand-dark">قاعة طلبة كالمن</div>
+                                        <div class="text-[11px] text-amber-900 font-bold">لجنة خاصة</div>
+                                        <div class="text-[10px] text-brand-tealDark font-bold mt-1">11/12 رياضة مدرسية</div>
+                                    </button>
+                                    <button type="button" onclick="openRoomModal('5A')" data-room-id="5A" data-category="classrooms" data-search="5A الخامس" class="floor-room-card rounded-xl bg-gradient-to-b from-amber-50 to-amber-100/90 border-2 border-amber-300 p-3 text-center">
+                                        <div class="font-cairo font-black text-lg text-brand-dark" dir="ltr">5A</div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- شريط تلميح السحب -->
+                    <div class="absolute bottom-3 left-1/2 -translate-x-1/2 bg-brand-dark/90 text-white text-xs px-4 py-1.5 rounded-full pointer-events-none backdrop-blur-sm">
+                        انقر على أي لجنة لعرض تفاصيلها • استخدم الفلاتر أو البحث السريع
+                    </div>
+                </div>
+
+                <!-- أزرار تصفية وتمييز المخطط -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
+                    <button onclick="filterChart('all')" id="filter-btn-all" class="chart-filter-btn p-3 rounded-2xl border-2 border-brand-dark bg-brand-dark text-white text-center transition-all shadow-sm font-cairo font-bold text-sm">
+                        الكل
+                    </button>
+                    <button onclick="filterChart('classrooms')" id="filter-btn-classrooms" class="chart-filter-btn p-3 rounded-2xl border-2 border-brand-teal bg-teal-50/60 hover:bg-teal-50 text-brand-dark text-center transition-all shadow-sm font-cairo font-bold text-sm">
+                        الفصول الدراسية
+                    </button>
+                    <button onclick="filterChart('special')" id="filter-btn-special" class="chart-filter-btn p-3 rounded-2xl border-2 border-brand-amber bg-amber-50/60 hover:bg-amber-50 text-brand-dark text-center transition-all shadow-sm font-cairo font-bold text-sm">
+                        اللجان الخاصة
+                    </button>
+                    <button onclick="filterChart('rooms')" id="filter-btn-rooms" class="chart-filter-btn p-3 rounded-2xl border-2 border-brand-purple bg-purple-50/60 hover:bg-purple-50 text-brand-dark text-center transition-all shadow-sm font-cairo font-bold text-sm">
+                        القاعات والمراقبة
+                    </button>
+                </div>
+
+                <!-- بطاقة معلومات منبثقة للجنة المحددة -->
+                <div id="room-info-modal" class="hidden mt-4 p-4 sm:p-5 rounded-2xl bg-brand-dark text-white shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-brand-purple">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span id="modal-room-badge" class="px-2.5 py-0.5 rounded-full bg-brand-amber text-brand-dark font-cairo font-black text-xs">لجنة</span>
+                            <h4 id="modal-room-title" class="font-cairo font-black text-lg">تفاصيل اللجنة</h4>
+                        </div>
+                        <p id="modal-room-location" class="text-xs sm:text-sm text-teal-200 mt-1 font-bold"></p>
+                        <p id="modal-room-note" class="text-xs sm:text-sm text-slate-200 mt-1"></p>
+                    </div>
+                    <button onclick="closeRoomModal()" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs shrink-0 transition">إغلاق ✕</button>
+                </div>
+
+                <!-- الرموز الدليلية -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4 text-xs sm:text-sm font-bold text-slate-700">
+                    <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="w-3 h-5 rounded bg-[#0D9488] inline-block"></span>
+                        <span>فصل دراسي أساسي</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="w-5 h-3 rounded bg-[#F59E0B] inline-block"></span>
+                        <span>لجنة أو قاعة خاصة</span>
+                    </div>
+                </div>
+
+                <!-- أزرار تصفية وتمييز المخطط -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
+                    <button onclick="filterChart('all')" id="filter-btn-all" class="chart-filter-btn p-3 rounded-2xl border-2 border-brand-dark bg-brand-dark text-white text-center transition-all shadow-sm font-cairo font-bold text-sm">
+                        الكل
+                    </button>
+                    <button onclick="filterChart('classrooms')" id="filter-btn-classrooms" class="chart-filter-btn p-3 rounded-2xl border-2 border-brand-teal bg-teal-50/60 hover:bg-teal-50 text-brand-dark text-center transition-all shadow-sm font-cairo font-bold text-sm">
+                        الفصول الدراسية
+                    </button>
+                    <button onclick="filterChart('special')" id="filter-btn-special" class="chart-filter-btn p-3 rounded-2xl border-2 border-brand-amber bg-amber-50/60 hover:bg-amber-50 text-brand-dark text-center transition-all shadow-sm font-cairo font-bold text-sm">
+                        اللجان الخاصة
+                    </button>
+                    <button onclick="filterChart('rooms')" id="filter-btn-rooms" class="chart-filter-btn p-3 rounded-2xl border-2 border-brand-purple bg-purple-50/60 hover:bg-purple-50 text-brand-dark text-center transition-all shadow-sm font-cairo font-bold text-sm">
+                        القاعات والمراقبة
+                    </button>
+                </div>
+
+                <!-- بطاقة معلومات منبثقة للجنة المحددة -->
+                <div id="room-info-modal" class="hidden mt-4 p-4 sm:p-5 rounded-2xl bg-brand-dark text-white shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-brand-purple">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span id="modal-room-badge" class="px-2.5 py-0.5 rounded-full bg-brand-amber text-brand-dark font-cairo font-black text-xs">لجنة</span>
+                            <h4 id="modal-room-title" class="font-cairo font-black text-lg">تفاصيل اللجنة</h4>
+                        </div>
+                        <p id="modal-room-location" class="text-xs sm:text-sm text-teal-200 mt-1 font-bold"></p>
+                        <p id="modal-room-note" class="text-xs sm:text-sm text-slate-200 mt-1"></p>
+                    </div>
+                    <button onclick="closeRoomModal()" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs shrink-0 transition">إغلاق ✕</button>
+                </div>
+
+                <!-- شريط تنبيه -->
+                <div class="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm font-bold flex items-center gap-2">
+                    <span class="text-lg">📌</span>
+                    <span>الأرقام باللون البرتقالي داخل بطاقات الفصول تمثل عدد الطلبة في كل لجنة.</span>
+                </div>
+
+                <!-- الرموز الدليلية -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-4 text-xs sm:text-sm font-bold text-slate-700">
+                    <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="w-3 h-5 rounded bg-[#0D9488] inline-block"></span>
+                        <span>فصل دراسي أساسي</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="w-5 h-3 rounded bg-[#F59E0B] inline-block"></span>
+                        <span>لجنة أو قاعة خاصة</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-xs">24</span>
+                        <span>عدد الطلبة في اللجنة</span>
+                    </div>
+                </div>
+
+                <!-- بطاقتان تفاعليتان لاختيار الصف -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+                    <button onclick="highlightGrade(10)" id="btn-grade-10" class="p-4 rounded-2xl border-2 border-brand-teal bg-teal-50/60 hover:bg-teal-50 text-center transition-all shadow-sm">
+                        <div class="font-cairo font-extrabold text-brand-dark text-lg">الصف العاشر</div>
+                        <div class="text-sm font-bold text-brand-tealDark">لجانه في الدور الثاني</div>
+                    </button>
+                    <button onclick="highlightGrade(11)" id="btn-grade-11" class="p-4 rounded-2xl border-2 border-brand-amber bg-amber-50/60 hover:bg-amber-50 text-center transition-all shadow-sm">
+                        <div class="font-cairo font-extrabold text-brand-dark text-lg">الصف الحادي عشر</div>
+                        <div class="text-sm font-bold text-brand-amberDark">لجانه في الدور الأول</div>
+                    </button>
+                </div>
+
+                <!-- شريط تنبيه -->
+                <div class="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm font-bold flex items-center gap-2">
+                    <span class="text-lg">⚠️</span>
+                    <span>لجان الصف العاشر في الدور الثاني، ولجان الصف الحادي عشر في الدور الأول.</span>
+                </div>
+
+                <!-- الرموز الدليلية -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4 text-xs sm:text-sm font-bold text-slate-700">
+                    <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="w-5 h-5 rounded bg-sky-100 border border-sky-500 inline-block"></span>
+                        <span>اللون الأزرق: لجان الاختبار</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="text-green-600 font-black text-base">➔</span>
+                        <span>الأسهم الخضراء: مسار الحركة</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="w-5 h-5 rounded bg-green-100 border border-green-600 inline-flex items-center justify-center text-[10px] text-green-800">🚪</span>
+                        <span>رمز الباب: المخارج</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="w-5 h-5 rounded bg-slate-200 border border-slate-400 inline-flex items-center justify-center text-[10px]">WC</span>
+                        <span>دورات المياه والمرافق موضحة في المخطط</span>
+                    </div>
+                </div>
+
+                <!-- زر إكمال المحطة الأولى -->
+                <div class="text-center mt-6">
+                    <button onclick="completeStation(1, 'station-2')" id="complete-btn-1" class="px-8 py-3 rounded-full bg-brand-teal hover:bg-brand-tealDark text-white font-cairo font-bold text-base shadow-lg shadow-teal-500/30 transition-all hover:scale-105 active:scale-95">
+                        اطلعت على المخطط ✓
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. المحطة الثانية: الضوابط -->
+        <section id="station-2" class="scroll-mt-36">
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-brand-amber text-white font-cairo font-black text-2xl flex items-center justify-center shadow-md shadow-amber-500/30 shrink-0">٢</div>
+                <div>
+                    <span class="text-xs font-bold text-slate-400">المحطة الثانية</span>
+                    <h2 class="font-cairo font-extrabold text-2xl sm:text-3xl text-brand-dark">ميثاق البطل.. قواعد تضمن تميزك 📜</h2>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-lg p-5 sm:p-8">
+                <p class="text-slate-600 text-sm sm:text-base mb-5 font-medium">ضع علامة (✓) بجانب كل ضابط بعد قراءته للتأكد من جاهزيتك التامة:</p>
+                
+                <div class="space-y-3">
+                    <label class="flex items-start gap-3 p-4 rounded-2xl border border-slate-200 hover:border-brand-amber hover:bg-amber-50/40 cursor-pointer transition">
+                        <input type="checkbox" class="rule-check w-5 h-5 mt-0.5 accent-brand-amber rounded">
+                        <div>
+                            <h4 class="font-bold text-brand-dark">الحضور مبكراً إلى المدرسة</h4>
+                            <p class="text-xs sm:text-sm text-slate-500">التواجد قبل بدء الاختبار بـ 20 دقيقة على الأقل لضمان الدخول الهادئ للجنة.</p>
+                        </div>
+                    </label>
+                    <label class="flex items-start gap-3 p-4 rounded-2xl border border-slate-200 hover:border-brand-amber hover:bg-amber-50/40 cursor-pointer transition">
+                        <input type="checkbox" class="rule-check w-5 h-5 mt-0.5 accent-brand-amber rounded">
+                        <div>
+                            <h4 class="font-bold text-brand-dark">إحضار البطاقة والأدوات اللازمة</h4>
+                            <p class="text-xs sm:text-sm text-slate-500">إحضار البطاقة المدرسية وأقلامك الهندسية والآلة الحاسبة (المسموح بها فقط).</p>
+                        </div>
+                    </label>
+                    <label class="flex items-start gap-3 p-4 rounded-2xl border border-slate-200 hover:border-brand-amber hover:bg-amber-50/40 cursor-pointer transition">
+                        <input type="checkbox" class="rule-check w-5 h-5 mt-0.5 accent-brand-amber rounded">
+                        <div>
+                            <h4 class="font-bold text-brand-dark">إغلاق الهواتف والساعات الذكية</h4>
+                            <p class="text-xs sm:text-sm text-slate-500">يُمنع منعاً باتاً اصطحاب الهواتف النقالة أو الساعات الذكية داخل قاعة الاختبار.</p>
+                        </div>
+                    </label>
+                    <label class="flex items-start gap-3 p-4 rounded-2xl border border-slate-200 hover:border-brand-amber hover:bg-amber-50/40 cursor-pointer transition">
+                        <input type="checkbox" class="rule-check w-5 h-5 mt-0.5 accent-brand-amber rounded">
+                        <div>
+                            <h4 class="font-bold text-brand-dark">الهدوء التام داخل اللجنة</h4>
+                            <p class="text-xs sm:text-sm text-slate-500">الحفاظ على الهدوء احترامًا لتركيزك وتركيز زملائك واتباع إرشادات المراقبين.</p>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="text-center mt-6">
+                    <button onclick="completeStation(2, 'station-3')" id="complete-btn-2" class="px-8 py-3 rounded-full bg-brand-amber hover:bg-brand-amberDark text-white font-cairo font-bold text-base shadow-lg shadow-amber-500/30 transition-all hover:scale-105 active:scale-95">
+                        فهمت الضوابط ✓
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. المحطة الثالثة: خطوات صغيرة & ركن الهدوء -->
+        <section id="station-3" class="scroll-mt-36">
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-brand-teal text-white font-cairo font-black text-2xl flex items-center justify-center shadow-md shadow-teal-500/30 shrink-0">٣</div>
+                <div>
+                    <span class="text-xs font-bold text-slate-400">شحنة هدوء</span>
+                    <h2 class="font-cairo font-extrabold text-2xl sm:text-3xl text-brand-dark">تنفّس بعمق.. عقلك جاهز للتركيز 🌿</h2>
+                </div>
+            </div>
+
+            <!-- بطاقة استعدي لغد -->
+            <div class="rounded-3xl bg-gradient-to-l from-brand-amber to-amber-500 text-brand-dark p-6 sm:p-8 shadow-lg mb-6">
+                <span id="calm-banner-kicker" class="text-xs font-extrabold uppercase tracking-wider opacity-80">استعد للامتحان القادم</span>
+                <h3 id="calm-banner-title" class="font-cairo font-black text-2xl sm:text-3xl mt-1">اليوم الرياضيات، ركّز واهدأ</h3>
+                <p id="calm-banner-desc" class="text-sm sm:text-base font-medium mt-2 opacity-90">النوم الكافي ليلة الاختبار يعزز الذاكرة والقدرة على حل المسائل الرياضية بتركيز عالٍ.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- تمرين التنفس التفاعلي -->
+                <div class="rounded-3xl bg-brand-dark text-white p-6 sm:p-8 shadow-xl flex flex-col items-center justify-center text-center">
+                    <h3 class="font-cairo font-extrabold text-xl mb-1">تمرين التنفس العميق</h3>
+                    <p class="text-xs text-slate-300 mb-6">اجلس براحة، واتبع الدائرة</p>
+                    
+                    <div class="relative w-40 h-40 flex items-center justify-center my-4">
+                        <div class="absolute inset-0 rounded-full border-2 border-white/20"></div>
+                        <div id="breath-circle" class="breath-circle w-24 h-24 rounded-full bg-brand-purple flex flex-col items-center justify-center shadow-lg">
+                            <span id="breath-text" class="font-cairo font-bold text-base">مستعد؟</span>
+                            <span id="breath-timer" class="text-xs font-bold opacity-80 mt-0.5"></span>
+                        </div>
+                    </div>
+
+                    <button onclick="toggleBreathing()" id="breath-btn" class="mt-6 px-8 py-3 rounded-full bg-brand-amber hover:bg-brand-amberDark text-white font-cairo font-bold text-sm shadow-lg transition active:scale-95">
+                        ابدأ التمرين
+                    </button>
+                </div>
+
+                <!-- نصائح سريعة ليلة الاختبار -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-cairo font-extrabold text-xl text-brand-dark mb-4">خطوات صغيرة لليلة الاختبار</h3>
+                        <ul class="space-y-3 text-sm font-medium text-slate-600">
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-6 h-6 rounded-full bg-teal-100 text-brand-teal font-bold flex items-center justify-center shrink-0 text-xs">1</span>
+                                <span>راجع الملخصات والقوانين الأساسية فقط دون فتح مواضيع جديدة معقدة.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-6 h-6 rounded-full bg-amber-100 text-brand-amberDark font-bold flex items-center justify-center shrink-0 text-xs">2</span>
+                                <span>جهّز حقيبتك، زيك المدرسي، وأدواتك الهندسية قبل النوم.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-6 h-6 rounded-full bg-purple-100 text-brand-purple font-bold flex items-center justify-center shrink-0 text-xs">3</span>
+                                <span>تناول وجبة عشاء خفيفة وتجنب المنبهات قبل النوم بـ 4 ساعات.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-6 h-6 rounded-full bg-teal-100 text-brand-teal font-bold flex items-center justify-center shrink-0 text-xs">4</span>
+                                <span>اضبط منبهين للاستيقاظ باكراً وتناول وجبة إفطار صحية.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="completeStation(3, 'station-4')" id="complete-btn-3" class="mt-6 w-full py-3 rounded-full bg-brand-teal hover:bg-brand-tealDark text-white font-cairo font-bold text-base shadow-md transition active:scale-95">
+                        أكملت الخطوات ✓
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. المحطة الرابعة: زادك -->
+        <section id="station-4" class="scroll-mt-36">
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-brand-purple text-white font-cairo font-black text-2xl flex items-center justify-center shadow-md shadow-purple-500/30 shrink-0">٤</div>
+                <div>
+                    <span class="text-xs font-bold text-slate-400">وقود النجاح</span>
+                    <h2 class="font-cairo font-extrabold text-2xl sm:text-3xl text-brand-dark">رسائل تُلهمك.. أنت قدها! 💡</h2>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-lg p-6 sm:p-8 text-center">
+                <div class="max-w-xl mx-auto">
+                    <span class="inline-block px-3 py-1 rounded-full bg-purple-50 text-brand-purple text-xs font-bold mb-4">رسالة تشجيعية لك</span>
+                    <blockquote id="quote-text" class="font-cairo font-extrabold text-xl sm:text-2xl text-brand-dark leading-relaxed min-h-[84px] flex items-center justify-center transition-opacity duration-300">
+                        "اللهم لا سهل إلا ما جعلته سهلاً، وأنت تجعل الحزن إذا شئت سهلاً."
+                    </blockquote>
+                    <p id="quote-sub" class="text-sm font-medium text-brand-tealDark mt-2">دعاء تيسير الامتحان</p>
+
+                    <div class="flex flex-wrap items-center justify-center gap-3 mt-7">
+                        <button onclick="nextQuote()" class="px-6 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-cairo font-bold text-sm transition active:scale-95">
+                            🔄 عبارة تحفيزية أخرى
+                        </button>
+                        <button onclick="completeStation(4, 'station-5')" id="complete-btn-4" class="px-8 py-2.5 rounded-full bg-brand-purple hover:bg-brand-dark text-white font-cairo font-bold text-sm shadow-lg shadow-purple-500/30 transition active:scale-95">
+                            انتقل للنهاية ★
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. المحطة الخامسة: النهاية (المفاجأة) -->
+        <section id="station-5" class="scroll-mt-36">
+            <div class="rounded-3xl bg-gradient-to-br from-brand-dark via-brand-purple to-teal-700 text-white p-8 sm:p-12 text-center shadow-2xl relative overflow-hidden">
+                <div class="relative z-10 max-w-2xl mx-auto">
+                    <div class="w-16 h-16 rounded-full bg-brand-amber text-white text-3xl flex items-center justify-center mx-auto mb-4 shadow-lg animate-bounce">🏆</div>
+                    <h2 class="font-cairo font-black text-3xl sm:text-4xl mb-3">مبارك لك الجاهزية.. نحو التفوق! 🏆</h2>
+                    <p class="text-white/90 text-sm sm:text-base leading-relaxed mb-6 font-medium">
+                        تتمنى لك إدارة <strong>مدارس التكوين الخاصة</strong> كل التوفيق والنجاح في اختباراتك. ثِق بقدراتك، واجتهد في تقديم أفضل ما لديك، فنحن فخورون بك دائماً.
+                    </p>
+                    <button onclick="triggerCelebration()" class="px-8 py-3.5 rounded-full bg-brand-amber hover:bg-brand-amberDark text-white font-cairo font-bold text-base shadow-lg transition hover:scale-105 active:scale-95">
+                        🎉 اضغط للاحتفال بالجاهزية
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. قسم جدول امتحاناتي -->
+        <section id="schedule-section" class="scroll-mt-36 pt-8 border-t border-slate-200">
+            <div class="flex items-center justify-between flex-wrap gap-3 mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-dark text-white flex items-center justify-center shadow-md shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-slate-400">الفصل الدراسي الأول 2026 / 2027</span>
+                        <h2 class="font-cairo font-extrabold text-2xl sm:text-3xl text-brand-dark">روزنامة الإنجاز.. مواعيد اختباراتك 🗓️</h2>
+                    </div>
+                </div>
+                <div id="today-date-indicator" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 shadow-sm text-xs sm:text-sm font-bold text-brand-dark">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-amber animate-pulse"></span>
+                    <span id="today-date-text">تاريخ اليوم: ...</span>
+                </div>
+            </div>
+
+            <!-- تبويبات اختيار الصف -->
+            <div class="bg-white p-1.5 rounded-full border border-slate-200 shadow-sm grid grid-cols-2 max-w-md mx-auto mb-6">
+                <button onclick="switchScheduleTab(10)" id="tab-10" class="py-2.5 rounded-full font-cairo font-bold text-sm sm:text-base transition-all bg-brand-dark text-white shadow">الصف العاشر</button>
+                <button onclick="switchScheduleTab(11)" id="tab-11" class="py-2.5 rounded-full font-cairo font-bold text-sm sm:text-base transition-all text-brand-dark hover:bg-slate-100">الصف الحادي عشر</button>
+            </div>
+
+            <!-- بطاقة امتحانك القادم + مؤشر التقدم -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+                <div class="md:col-span-2 rounded-3xl bg-brand-dark text-white p-6 shadow-lg flex items-center justify-between gap-4">
+                    <div>
+                        <span id="next-exam-kicker" class="text-xs font-bold text-brand-amber">امتحانك القادم</span>
+                        <h3 id="next-exam-subject" class="font-cairo font-black text-2xl sm:text-3xl mt-1">الرياضيات</h3>
+                        <p id="next-exam-meta" class="text-xs sm:text-sm text-slate-300 mt-1">الأحد ٢٠ ديسمبر • ٨:٠٠ ص • ساعتان ونصف</p>
+                    </div>
+                    <span id="next-exam-badge" class="px-4 py-1.5 rounded-full bg-brand-amber text-white font-cairo font-bold text-sm shrink-0 shadow">اليوم</span>
+                </div>
+                <div class="rounded-3xl bg-white border border-slate-200 p-6 shadow-sm flex flex-col justify-center">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-brand-teal"></span>
+                        <span class="text-sm font-bold text-slate-700"><span id="exams-done-count">0</span> من <span id="exams-total-count">6</span> مواعيد انتهت</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="exams-progress-bar" class="h-full bg-brand-teal rounded-full transition-all duration-500" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- مفتاح الألوان -->
+            <div class="flex items-center justify-center gap-5 text-xs font-bold text-slate-600 mb-6">
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>انتهى موعده</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-brand-amber"></span>اليوم</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-brand-dark"></span>قادم</span>
+            </div>
+
+            <!-- قائمة بطاقات الامتحانات -->
+            <div id="schedule-list" class="space-y-3">
+                <!-- يتم حقن البطاقات عبر JavaScript -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="bg-brand-dark text-white/80 text-center py-6 px-4 mt-8">
+        <p class="font-cairo font-bold text-xs text-white">مدارس التكوين الخاصة — ALTAKWEEN PRIVATE SCHOOLS</p>
+        <p class="text-[11px] mt-1 text-brand-amber">المستقبل يبدأ من التكوين • مع تمنياتنا لجميع طلبتنا بالتوفيق</p>
+    </footer>
+
+    </div> <!-- نهاية حاوية التطبيق -->
+
+    <!-- === المنطق البرمجي التفاعلي === -->
+    <script>
+        // --------------------------------------------------
+        // 1. حالة المحطات، شريط التقدم (Stepper)، وحركة الصاروخ
+        // --------------------------------------------------
+        const completedStations = new Set();
+        const rocketSteps = {
+            1: { x: 605, y: 98, rot: -14, label: 'خريطة القاعات' },
+            2: { x: 470, y: 66, rot: -10, label: 'ميثاق التميز' },
+            3: { x: 340, y: 66, rot: -16, label: 'شحنة هدوء' },
+            4: { x: 205, y: 24, rot: -12, label: 'وقود النجاح' },
+            5: { x: 82, y: 4, rot: -8, label: 'لحظة الفخر' }
+        };
+        let currentRocketStep = 1;
+        let rocketAutoTimer = null;
+
+        function setRocketPosition(step) {
+            const pos = rocketSteps[step] || rocketSteps[1];
+            const rocket = document.getElementById('hero-rocket');
+            const labelEl = document.getElementById('rocket-current-label');
+            if (rocket) {
+                rocket.style.transform = `translate(${pos.x}px, ${pos.y}px) rotate(${pos.rot}deg)`;
+            }
+            if (labelEl) {
+                labelEl.textContent = pos.label;
+            }
+            for (let i = 1; i <= 5; i++) {
+                const planet = document.getElementById(`planet-${i}`);
+                if (planet) {
+                    planet.classList.toggle('planet-active', i === step);
+                }
+            }
+            currentRocketStep = step;
+        }
+
+        function startRocketAutoTour() {
+            if (rocketAutoTimer) clearInterval(rocketAutoTimer);
+            rocketAutoTimer = setInterval(() => {
+                const nextStep = currentRocketStep >= 5 ? 1 : currentRocketStep + 1;
+                setRocketPosition(nextStep);
+            }, 2800);
+        }
+
+        function moveRocketToStep(step, targetId) {
+            setRocketPosition(step);
+            startRocketAutoTour();
+            if (targetId) {
+                scrollToStation(targetId);
+            }
+        }
+
+        function scrollToStation(stationId) {
+            const el = document.getElementById(stationId);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function completeStation(stepNum, nextStationId) {
+            completedStations.add(stepNum);
+            updateStepperUI();
+            if (stepNum === 4) {
+                triggerCelebration();
+            }
+            if (nextStationId) {
+                scrollToStation(nextStationId);
+            }
+        }
+
+        function updateStepperUI() {
+            const progressBar = document.getElementById('stepper-progress-bar');
+            if (progressBar) {
+                const pct = (completedStations.size / 5) * 100;
+                progressBar.style.width = `${pct}%`;
+            }
+            for (let i = 1; i <= 5; i++) {
+                const btn = document.getElementById(`step-btn-${i}`);
+                if (!btn) continue;
+                const badge = btn.querySelector('span:first-child');
+                const text = btn.querySelector('span:last-child');
+                if (completedStations.has(i)) {
+                    if (badge) {
+                        badge.className = 'w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold bg-brand-teal text-white border-2 border-brand-teal transition-all shadow-sm';
+                        badge.textContent = '✓';
+                    }
+                    if (text) {
+                        text.className = 'text-[10px] sm:text-xs font-bold text-brand-tealDark transition-colors';
+                    }
+                }
+            }
+        }
+
+        // --------------------------------------------------
+        // 2. خريطة اللجان التفاعلية (تكبير، تصغير، سحب، بحث، فلترة، نافذة التفاصيل)
+        // --------------------------------------------------
+        let mapScale = 1;
+        let mapTranslateX = 0;
+        let mapTranslateY = 0;
+        let isDragging = false;
+        let dragStartX = 0;
+        let dragStartY = 0;
+
+        function applyMapTransform() {
+            const canvas = document.getElementById('map-canvas');
+            if (canvas) {
+                canvas.style.transform = `translate(${mapTranslateX}px, ${mapTranslateY}px) scale(${mapScale})`;
+            }
+        }
+
+        function zoomMap(delta) {
+            mapScale = Math.min(2.2, Math.max(0.6, +(mapScale + delta).toFixed(2)));
+            applyMapTransform();
+        }
+
+        function resetMap() {
+            mapScale = 1;
+            mapTranslateX = 0;
+            mapTranslateY = 0;
+            applyMapTransform();
+        }
+
+        function initMapPanning() {
+            const viewport = document.getElementById('map-viewport');
+            if (!viewport) return;
+
+            viewport.addEventListener('pointerdown', (e) => {
+                if (e.target.closest('button, input')) return;
+                isDragging = true;
+                dragStartX = e.clientX - mapTranslateX;
+                dragStartY = e.clientY - mapTranslateY;
+                viewport.setPointerCapture(e.pointerId);
+            });
+
+            viewport.addEventListener('pointermove', (e) => {
+                if (!isDragging) return;
+                mapTranslateX = e.clientX - dragStartX;
+                mapTranslateY = e.clientY - dragStartY;
+                applyMapTransform();
+            });
+
+            viewport.addEventListener('pointerup', () => {
+                isDragging = false;
+            });
+            viewport.addEventListener('pointercancel', () => {
+                isDragging = false;
+            });
+        }
+
+        const roomDetails = {
+            monitoring: { title: 'لجنة النظام والمراقبة', badge: 'إدارة ومتابعة', location: 'الجدار العلوي - الجهة اليسرى', note: 'مركز الإشراف ومتابعة سير الاختبارات.' },
+            '7A': { title: 'لجنة 7A (الصف السابع)', badge: 'فصل دراسي', location: 'الجدار العلوي', note: 'لجنة اختبار أساسية للصف السابع.' },
+            '5B': { title: 'لجنة 5B (الصف الخامس)', badge: 'فصل دراسي', location: 'الجدار العلوي - المنتصف', note: 'لجنة اختبار أساسية للصف الخامس.' },
+            '8A': { title: 'لجنة 8A (الصف الثامن)', badge: 'فصل دراسي', location: 'الجدار العلوي - الجهة اليمنى', note: 'لجنة اختبار أساسية للصف الثامن.' },
+            '7B': { title: 'لجنة 7B (الصف السابع)', badge: 'فصل دراسي', location: 'الجدار الأيسر - الأعلى', note: 'لجنة اختبار أساسية للصف السابع.' },
+            '6A': { title: 'لجنة 6A (الصف السادس)', badge: 'فصل دراسي', location: 'الجدار الأيسر - المنتصف', note: 'لجنة اختبار أساسية للصف السادس.' },
+            '6B': { title: 'لجنة 6B (الصف السادس)', badge: 'فصل دراسي', location: 'الجدار الأيسر - الأسفل', note: 'لجنة اختبار أساسية للصف السادس.' },
+            '1c': { title: 'لجنة خاصة 1c', badge: 'لجنة خاصة', location: 'وسط المخطط', note: 'قاعة مخصصة للحالات الخاصة.' },
+            '10A': { title: 'لجنة 10A (الصف العاشر)', badge: 'فصل دراسي', location: 'الجدار الأيمن - الأعلى', note: 'لجنة اختبار أساسية للصف العاشر.' },
+            '9A': { title: 'لجنة 9A (الصف التاسع)', badge: 'فصل دراسي', location: 'الجدار الأيمن - المنتصف', note: 'لجنة اختبار أساسية للصف التاسع.' },
+            '11A': { title: 'لجنة 11A (الصف الحادي عشر)', badge: 'فصل دراسي', location: 'الجدار الأيمن - الأسفل', note: 'لجنة اختبار أساسية للصف الحادي عشر.' },
+            'grading-1': { title: 'قاعة تصحيح ١', badge: 'قاعة تصحيح', location: 'الجدار السفلي - اليمين', note: 'مخصصة لأعمال التصحيح والمراجعة.' },
+            'grading-2': { title: 'قاعة تصحيح ٢', badge: 'قاعة تصحيح', location: 'الجدار السفلي', note: 'مخصصة لأعمال التصحيح والمراجعة.' },
+            'english-skills': { title: 'مهارات إنجليزي', badge: 'قاعة أنشطة', location: 'الجدار السفلي - المنتصف', note: 'ملاحظة: 11/12 فنون تشكيلية.' },
+            kalman: { title: 'قاعة طلبة كالمن (لجنة خاصة)', badge: 'لجنة خاصة', location: 'الجدار السفلي', note: 'ملاحظة: 11/12 رياضة مدرسية.' },
+            '5A': { title: 'لجنة 5A (الصف الخامس)', badge: 'فصل دراسي', location: 'الجدار السفلي - اليسار', note: 'لجنة اختبار أساسية للصف الخامس.' }
+        };
+
+        function openRoomModal(roomId) {
+            const info = roomDetails[roomId];
+            const modal = document.getElementById('room-info-modal');
+            if (!info || !modal) return;
+            document.getElementById('modal-room-badge').textContent = info.badge;
+            document.getElementById('modal-room-title').textContent = info.title;
+            document.getElementById('modal-room-location').textContent = `📍 الموقع: ${info.location}`;
+            document.getElementById('modal-room-note').textContent = info.note;
+            modal.classList.remove('hidden');
+            modal.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function closeRoomModal() {
+            const modal = document.getElementById('room-info-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function filterChart(category) {
+            const cards = document.querySelectorAll('.floor-room-card');
+            cards.forEach(card => {
+                card.classList.remove('dimmed', 'matched');
+                if (category !== 'all' && card.dataset.category !== category) {
+                    card.classList.add('dimmed');
+                }
+            });
+            document.querySelectorAll('.chart-filter-btn').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-offset-2', 'ring-brand-dark');
+            });
+            const activeBtn = document.getElementById(`filter-btn-${category}`);
+            if (activeBtn) {
+                activeBtn.classList.add('ring-2', 'ring-offset-2', 'ring-brand-dark');
+            }
+        }
+
+        function handleRoomSearch(query) {
+            const q = (query || '').trim().toLowerCase();
+            const cards = document.querySelectorAll('.floor-room-card');
+            cards.forEach(card => {
+                card.classList.remove('dimmed', 'matched');
+                if (!q) return;
+                const haystack = (card.dataset.search || '').toLowerCase();
+                if (haystack.includes(q)) {
+                    card.classList.add('matched');
+                } else {
+                    card.classList.add('dimmed');
+                }
+            });
+        }
+
+        function clearRoomSearch() {
+            const input = document.getElementById('room-search-input');
+            if (input) input.value = '';
+            handleRoomSearch('');
+        }
+
+        function highlightGrade(grade) {
+            const targetId = grade === 10 ? '10A' : '11A';
+            handleRoomSearch(targetId);
+            openRoomModal(targetId);
+        }
+
+        // --------------------------------------------------
+        // 3. تمرين التنفس التفاعلي
+        // --------------------------------------------------
+        let breathingInterval = null;
+        let isBreathing = false;
+
+        function toggleBreathing() {
+            const btn = document.getElementById('breath-btn');
+            const circle = document.getElementById('breath-circle');
+            const text = document.getElementById('breath-text');
+            const timer = document.getElementById('breath-timer');
+            if (!btn || !circle || !text || !timer) return;
+
+            if (isBreathing) {
+                clearInterval(breathingInterval);
+                isBreathing = false;
+                btn.textContent = 'ابدأ التمرين';
+                text.textContent = 'مستعد؟';
+                timer.textContent = '';
+                circle.className = 'breath-circle w-24 h-24 rounded-full bg-brand-purple flex flex-col items-center justify-center shadow-lg';
+                return;
+            }
+
+            isBreathing = true;
+            btn.textContent = 'إيقاف التمرين';
+            const phases = [
+                { name: 'شهيق', duration: 4, cls: 'breath-inhale' },
+                { name: 'احبس النفس', duration: 4, cls: 'breath-hold' },
+                { name: 'زفير', duration: 4, cls: 'breath-exhale' }
+            ];
+            let phaseIdx = 0;
+            let count = phases[0].duration;
+
+            function applyPhase() {
+                const p = phases[phaseIdx];
+                text.textContent = p.name;
+                timer.textContent = `${count} ثوانٍ`;
+                circle.className = `breath-circle w-24 h-24 rounded-full flex flex-col items-center justify-center shadow-lg ${p.cls}`;
+            }
+
+            applyPhase();
+            breathingInterval = setInterval(() => {
+                count--;
+                if (count <= 0) {
+                    phaseIdx = (phaseIdx + 1) % phases.length;
+                    count = phases[phaseIdx].duration;
+                }
+                applyPhase();
+            }, 1000);
+        }
+
+        // --------------------------------------------------
+        // 4. عبارات التحفيز المتغيرة
+        // --------------------------------------------------
+        const quotes = [
+            { text: '"اللهم لا سهل إلا ما جعلته سهلاً، وأنت تجعل الحزن إذا شئت سهلاً."', sub: 'دعاء تيسير الامتحان' },
+            { text: '"أنت قادر على تحقيق أكثر مما تتخيل، ثق بتعبك واجتهادك."', sub: 'رسالة ثقة' },
+            { text: '"كل خطوة هادئة تقربك من القمة.. ابدأ بالأسهل وركّز."', sub: 'نصيحة ذهبية' },
+            { text: '"المستقبل يبدأ من التكوين.. اجعل نجاحك يتحدث عنك."', sub: 'مدارس التكوين الخاصة' },
+            { text: '"رب اشرح لي صدري، ويسر لي أمري، واحلل عقدة من لساني يفقهوا قولي."', sub: 'دعاء مبارك' }
+        ];
+        let currentQuoteIdx = 0;
+
+        function nextQuote() {
+            const textEl = document.getElementById('quote-text');
+            const subEl = document.getElementById('quote-sub');
+            if (!textEl || !subEl) return;
+            textEl.style.opacity = '0';
+            setTimeout(() => {
+                currentQuoteIdx = (currentQuoteIdx + 1) % quotes.length;
+                textEl.textContent = quotes[currentQuoteIdx].text;
+                subEl.textContent = quotes[currentQuoteIdx].sub;
+                textEl.style.opacity = '1';
+            }, 220);
+        }
+
+        // --------------------------------------------------
+        // 5. جدول الامتحانات التفاعلي (مرتبط بالتاريخ الحقيقي)
+        // --------------------------------------------------
+        const schedules = {
+            10: [
+                { isoDate: '2026-12-20', day: 'الأحد', date: '٢٠', month: 'ديسمبر', subject: 'الرياضيات', time: 'من ٨:٠٠ ص إلى ١٠:٣٠ ص', duration: 'ساعتان ونصف' },
+                { isoDate: '2026-12-21', day: 'الاثنين', date: '٢١', month: 'ديسمبر', subject: 'الدراسات الاجتماعية', time: 'من ٨:٠٠ ص إلى ١٠:٠٠ ص', duration: 'ساعتان' },
+                { isoDate: '2026-12-22', day: 'الثلاثاء', date: '٢٢', month: 'ديسمبر', subject: 'اللغة الإنجليزية', time: 'من ٨:٠٠ ص إلى ١٠:٣٠ ص', duration: 'ساعتان ونصف' },
+                { isoDate: '2026-12-23', day: 'الأربعاء', date: '٢٣', month: 'ديسمبر', subject: 'الكيمياء', time: 'من ٨:٠٠ ص إلى ١٠:٠٠ ص', duration: 'ساعتان' },
+                { isoDate: '2026-12-24', day: 'الخميس', date: '٢٤', month: 'ديسمبر', subject: 'اللغة العربية', time: 'من ٨:٠٠ ص إلى ١١:٠٠ ص', duration: 'ثلاث ساعات' },
+                { weekend: true, text: 'الجمعة والسبت (٢٥-٢٦ ديسمبر): إجازة نهاية الأسبوع' },
+                { isoDate: '2026-12-27', day: 'الأحد', date: '٢٧', month: 'ديسمبر', subject: 'الفيزياء', time: 'من ٨:٠٠ ص إلى ١٠:٠٠ ص', duration: 'ساعتان' },
+                { isoDate: '2026-12-28', day: 'الاثنين', date: '٢٨', month: 'ديسمبر', subject: 'الأحياء', time: 'من ٨:٠٠ ص إلى ١٠:٠٠ ص', duration: 'ساعتان' }
+            ],
+            11: [
+                { isoDate: '2026-12-20', day: 'الأحد', date: '٢٠', month: 'ديسمبر', subject: 'الرياضيات الأساسية / المتقدمة', time: 'من ٨:٠٠ ص إلى ١٠:٣٠ ص', duration: 'ساعتان ونصف' },
+                { isoDate: '2026-12-21', day: 'الاثنين', date: '٢١', month: 'ديسمبر', subject: 'التربية الإسلامية', time: 'من ٨:٠٠ ص إلى ١٠:٠٠ ص', duration: 'ساعتان' },
+                { isoDate: '2026-12-22', day: 'الثلاثاء', date: '٢٢', month: 'ديسمبر', subject: 'اللغة الإنجليزية', time: 'من ٨:٠٠ ص إلى ١٠:٣٠ ص', duration: 'ساعتان ونصف' },
+                { isoDate: '2026-12-23', day: 'الأربعاء', date: '٢٣', month: 'ديسمبر', subject: 'الأحياء / الجغرافيا', time: 'من ٨:٠٠ ص إلى ١٠:٠٠ ص', duration: 'ساعتان' },
+                { isoDate: '2026-12-24', day: 'الخميس', date: '٢٤', month: 'ديسمبر', subject: 'اللغة العربية', time: 'من ٨:٠٠ ص إلى ١١:٠٠ ص', duration: 'ثلاث ساعات' },
+                { weekend: true, text: 'الجمعة والسبت (٢٥-٢٦ ديسمبر): إجازة نهاية الأسبوع' },
+                { isoDate: '2026-12-27', day: 'الأحد', date: '٢٧', month: 'ديسمبر', subject: 'الفيزياء / التاريخ', time: 'من ٨:٠٠ ص إلى ١٠:٠٠ ص', duration: 'ساعتان' },
+                { isoDate: '2026-12-28', day: 'الاثنين', date: '٢٨', month: 'ديسمبر', subject: 'الكيمياء', time: 'من ٨:٠٠ ص إلى ١٠:٠٠ ص', duration: 'ساعتان' }
+            ]
+        };
+
+        function getLocalMidnight(dateObj = new Date()) {
+            return new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+        }
+
+        function parseIsoLocalMidnight(isoStr) {
+            const [y, m, d] = isoStr.split('-').map(Number);
+            return new Date(y, m - 1, d);
+        }
+
+        function formatArabicToday(dateObj = new Date()) {
+            const days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+            const months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+            return `${days[dateObj.getDay()]} ${dateObj.getDate()} ${months[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
+        }
+
+        function getRelativeDayLabel(diffDays) {
+            if (diffDays === 0) return 'اليوم';
+            if (diffDays === 1) return 'غداً';
+            if (diffDays === 2) return 'بعد يومين';
+            if (diffDays >= 3 && diffDays <= 10) return `بعد ${diffDays} أيام`;
+            return `بعد ${diffDays} يوماً`;
+        }
+
+        function switchScheduleTab(grade) {
+            const tab10 = document.getElementById('tab-10');
+            const tab11 = document.getElementById('tab-11');
+            if (grade === 10) {
+                tab10.className = 'py-2.5 rounded-full font-cairo font-bold text-sm sm:text-base transition-all bg-brand-dark text-white shadow';
+                tab11.className = 'py-2.5 rounded-full font-cairo font-bold text-sm sm:text-base transition-all text-brand-dark hover:bg-slate-100';
+            } else {
+                tab11.className = 'py-2.5 rounded-full font-cairo font-bold text-sm sm:text-base transition-all bg-brand-dark text-white shadow';
+                tab10.className = 'py-2.5 rounded-full font-cairo font-bold text-sm sm:text-base transition-all text-brand-dark hover:bg-slate-100';
+            }
+
+            const today = getLocalMidnight();
+            const todayTextEl = document.getElementById('today-date-text');
+            if (todayTextEl) {
+                todayTextEl.textContent = `تاريخ اليوم: ${formatArabicToday(today)}`;
+            }
+
+            const items = schedules[grade];
+            const examsOnly = items.filter(item => !item.weekend);
+            const totalExams = examsOnly.length;
+            let doneCount = 0;
+            let nextExam = null;
+            let nextDiffDays = null;
+
+            examsOnly.forEach(exam => {
+                const examDate = parseIsoLocalMidnight(exam.isoDate);
+                const diffDays = Math.round((examDate - today) / 86400000);
+                if (diffDays < 0) {
+                    doneCount++;
+                } else if (nextExam === null) {
+                    nextExam = exam;
+                    nextDiffDays = diffDays;
+                }
+            });
+
+            // تحديث عداد التقدم وشريط النسبة
+            const doneEl = document.getElementById('exams-done-count');
+            const totalEl = document.getElementById('exams-total-count');
+            const progressBarEl = document.getElementById('exams-progress-bar');
+            if (doneEl) doneEl.textContent = doneCount;
+            if (totalEl) totalEl.textContent = totalExams;
+            if (progressBarEl) {
+                const pct = totalExams > 0 ? Math.round((doneCount / totalExams) * 100) : 0;
+                progressBarEl.style.width = `${pct}%`;
+            }
+
+            // تحديث بطاقة امتحانك القادم وبانر ركن الهدوء
+            const nextKicker = document.getElementById('next-exam-kicker');
+            const nextSubject = document.getElementById('next-exam-subject');
+            const nextMeta = document.getElementById('next-exam-meta');
+            const nextBadge = document.getElementById('next-exam-badge');
+
+            const calmKicker = document.getElementById('calm-banner-kicker');
+            const calmTitle = document.getElementById('calm-banner-title');
+            const calmDesc = document.getElementById('calm-banner-desc');
+
+            if (nextExam) {
+                const relLabel = getRelativeDayLabel(nextDiffDays);
+                if (nextKicker) nextKicker.textContent = nextDiffDays === 0 ? 'امتحانك اليوم' : 'امتحانك القادم';
+                if (nextSubject) nextSubject.textContent = nextExam.subject;
+                if (nextMeta) nextMeta.textContent = `${nextExam.day} ${nextExam.date} ${nextExam.month} • ${nextExam.time} • ${nextExam.duration}`;
+                if (nextBadge) {
+                    nextBadge.textContent = relLabel;
+                    nextBadge.className = nextDiffDays === 0
+                        ? 'px-4 py-1.5 rounded-full bg-brand-amber text-white font-cairo font-bold text-sm shrink-0 shadow shadow-amber-500/40 animate-pulse'
+                        : 'px-4 py-1.5 rounded-full bg-brand-amber text-white font-cairo font-bold text-sm shrink-0 shadow';
+                }
+
+                if (calmKicker) calmKicker.textContent = nextDiffDays === 0 ? 'رسالة اليوم' : 'استعد للامتحان القادم';
+                if (calmTitle) calmTitle.textContent = nextDiffDays === 0
+                    ? `اليوم ${nextExam.subject}، ركّز واهدأ`
+                    : `${relLabel} ${nextExam.subject}، راجع بهدوء ونَم مبكراً`;
+                if (calmDesc) calmDesc.textContent = nextDiffDays === 0
+                    ? 'خذ نفساً عميقاً، واقرأ الأسئلة بعناية وابدأ بالأسهل لتضمن أعلى درجة.'
+                    : 'النوم الكافي ليلة الاختبار يعزز الذاكرة والقدرة على الحل بتركيز عالٍ.';
+            } else {
+                if (nextKicker) nextKicker.textContent = 'الحالة';
+                if (nextSubject) nextSubject.textContent = 'انتهت جميع الامتحانات 🎉';
+                if (nextMeta) nextMeta.textContent = 'مبارك لك إنجاز جميع الاختبارات بنجاح! استمتع بإجازتك.';
+                if (nextBadge) {
+                    nextBadge.textContent = 'مكتمل ✓';
+                    nextBadge.className = 'px-4 py-1.5 rounded-full bg-emerald-500 text-white font-cairo font-bold text-sm shrink-0 shadow';
+                }
+
+                if (calmKicker) calmKicker.textContent = 'تهنئة';
+                if (calmTitle) calmTitle.textContent = 'أتممت رحلتك بنجاح! 🎉';
+                if (calmDesc) calmDesc.textContent = 'نتمنى لك إجازة سعيدة ومليئة بالإنجازات، ونفخر بك دائماً في مدارس التكوين الخاصة.';
+            }
+
+            const container = document.getElementById('schedule-list');
+            container.innerHTML = items.map(item => {
+                if (item.weekend) {
+                    return `<div class="rounded-2xl bg-amber-100/80 text-amber-800 border border-amber-200 py-3 px-4 text-center font-cairo font-bold text-sm">${item.text}</div>`;
+                }
+                const examDate = parseIsoLocalMidnight(item.isoDate);
+                const diffDays = Math.round((examDate - today) / 86400000);
+
+                let statusText = 'قادم';
+                let statusBadgeClass = 'bg-amber-100 text-amber-800';
+                let dateBoxClass = 'bg-brand-dark text-white';
+
+                if (diffDays < 0) {
+                    statusText = 'انتهى موعده';
+                    statusBadgeClass = 'bg-emerald-100 text-emerald-800';
+                    dateBoxClass = 'bg-emerald-600 text-white';
+                } else if (diffDays === 0) {
+                    statusText = 'اليوم';
+                    statusBadgeClass = 'bg-brand-amber text-white shadow-sm shadow-amber-500/40 animate-pulse';
+                    dateBoxClass = 'bg-brand-amber text-white';
+                }
+
+                return `
+                <div class="card-hover bg-white rounded-2xl border ${diffDays === 0 ? 'border-brand-amber ring-2 ring-amber-200' : 'border-slate-200'} shadow-sm overflow-hidden flex items-stretch">
+                    <div class="w-20 sm:w-24 ${dateBoxClass} flex flex-col items-center justify-center py-3 px-2 shrink-0">
+                        <span class="text-[11px] font-bold opacity-80">${item.day}</span>
+                        <span class="font-cairo font-black text-2xl sm:text-3xl leading-none my-0.5">${item.date}</span>
+                        <span class="text-[11px] font-bold opacity-90">${item.month}</span>
+                    </div>
+                    <div class="flex-1 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <h4 class="font-cairo font-extrabold text-lg sm:text-xl text-brand-dark">${item.subject}</h4>
+                        <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+                            <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600">🕒 ${item.time}</span>
+                            <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600">⌛ ${item.duration}</span>
+                            <span class="px-3 py-1 rounded-full ${statusBadgeClass}">${statusText}</span>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // --------------------------------------------------
+        // 6. تأثير الاحتفال (Confetti Canvas)
+        // --------------------------------------------------
+        function triggerCelebration() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ['#16B8A8', '#F59E0B', '#4E3B8D', '#2E236C', '#FBBF24'];
+            const particles = Array.from({ length: 120 }, () => ({
+                x: Math.random() * canvas.width,
+                y: -20 - Math.random() * 100,
+                w: 8 + Math.random() * 6,
+                h: 6 + Math.random() * 4,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                vx: (Math.random() - 0.5) * 4,
+                vy: 3 + Math.random() * 5,
+                rot: Math.random() * 360,
+                vRot: (Math.random() - 0.5) * 8
+            }));
+
+            let frames = 0;
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.rot += p.vRot;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rot * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                });
+                frames++;
+                if (frames < 180) {
+                    requestAnimationFrame(draw);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            draw();
+        }
+
+        // التهيئة عند تحميل الصفحة
+        window.onload = function() {
+            switchScheduleTab(10);
+            updateStepperUI();
+            initMapPanning();
+            setRocketPosition(1);
+            startRocketAutoTour();
+        };
+    </script>
+</body>
+</html>
